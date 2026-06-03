@@ -1,0 +1,109 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1-crear-tabla-pedido
+      author: tutor-academico
+      changes:
+        - createTable:
+            tableName: pedido
+            columns:
+              - column:
+                  name: id_pedido
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: id_cliente
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: id_vendedor
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: fecha_hora
+                  type: datetime
+                  constraints:
+                    nullable: false
+              - column:
+                  name: estado
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: total_general
+                  type: decimal(12,2)
+                  constraints:
+                    nullable: false
+
+  - changeSet:
+      id: 2-crear-tabla-detalle-pedido
+      author: tutor-academico
+      changes:
+        - createTable:
+            tableName: detalle_pedido
+            columns:
+              - column:
+                  name: id_detalle
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: id_pedido
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: id_zapatilla
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: cantidad
+                  type: int
+                  constraints:
+                    nullable: false
+              - column:
+                  name: precio_unitario
+                  type: decimal(12,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: subtotal_linea
+                  type: decimal(12,2)
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: detalle_pedido
+            baseColumnNames: id_pedido
+            referencedTableName: pedido
+            referencedColumnNames: id_pedido
+            constraintName: fk_detalle_pedido
+
+  - changeSet:
+      id: 3-cargar-semillas-pedidos
+      author: tutor-academico
+      changes:
+        - insert:
+            tableName: pedido
+            columns:
+              - column: { name: id_pedido, value: 1 }
+              - column: { name: id_cliente, value: 1 }
+              - column: { name: id_vendedor, value: 1 }
+              - column: { name: fecha_hora, value: "2026-06-02T10:00:00" }
+              - column: { name: estado, value: "PENDIENTE" }
+              - column: { name: total_general, value: 179980.00 }
+        - insert:
+            tableName: detalle_pedido
+            columns:
+              - column: { name: id_detalle, value: 1 }
+              - column: { name: id_pedido, value: 1 }
+              - column: { name: id_zapatilla, value: 2 }
+              - column: { name: cantidad, value: 2 }
+              - column: { name: precio_unitario, value: 89990.00 }
+              - column: { name: subtotal_linea, value: 179980.00 }

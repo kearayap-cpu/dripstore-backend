@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="1" author="estudiante">
+        <createTable tableName="vendedor">
+            <column name="id_vendedor" type="bigint" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="rut" type="varchar(15)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="nombres" type="varchar(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="apellidos" type="varchar(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="cargo" type="varchar(50)"/>
+            <column name="activo" type="boolean" defaultValueBoolean="true"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="2" author="estudiante">
+        <insert tableName="vendedor"><column name="rut" value="99.111.111-1"/><column name="nombres" value="Pedro"/><column name="apellidos" value="Aguirre"/><column name="cargo" value="Vendedor Junior"/><column name="activo" value="true"/></insert>
+        <insert tableName="vendedor"><column name="rut" value="99.222.222-2"/><column name="nombres" value="Lucía"/><column name="apellidos" value="Mendoza"/><column name="cargo" value="Vendedor Senior"/><column name="activo" value="true"/></insert>
+        <insert tableName="vendedor"><column name="rut" value="99.333.333-3"/><column name="nombres" value="Roberto"/><column name="apellidos" value="Gómez"/><column name="cargo" value="Supervisor de Ventas"/><column name="activo" value="true"/></insert>
+        <insert tableName="vendedor"><column name="rut" value="99.444.444-4"/><column name="nombres" value="Patricia"/><column name="apellidos" value="Rojas"/><column name="cargo" value="Vendedor Part-Time"/><column name="activo" value="true"/></insert>
+        <insert tableName="vendedor"><column name="rut" value="99.555.555-5"/><column name="nombres" value="Manuel"/><column name="apellidos" value="Sanhueza"/><column name="cargo" value="Vendedor Junior"/><column name="activo" value="true"/></insert>
+        <insert tableName="vendedor"><column name="rut" value="99.666.666-6"/><column name="nombres" value="Camila"/><column name="apellidos" value="Pardo"/><column name="cargo" value="Vendedor Senior"/><column name="activo" value="true"/></insert>
+        <insert tableName="vendedor"><column name="rut" value="99.777.777-7"/><column name="nombres" value="Jorge"/><column name="apellidos" value="Toro"/><column name="cargo" value="Vendedor Junior"/><column name="activo" value="true"/></insert>
+        <insert tableName="vendedor"><column name="rut" value="99.888.888-8"/><column name="nombres" value="Francisca"/><column name="godoy"/><column name="cargo" value="Vendedor Junior"/><column name="activo" value="true"/></insert>
+        <insert tableName="vendedor"><column name="rut" value="99.999.999-9"/><column name="nombres" value="Alejandro"/><column name="apellidos" value="Leiva"/><column name="cargo" value="Vendedor Senior"/><column name="activo" value="true"/></insert>
+        <insert tableName="vendedor"><column name="rut" value="99.000.000-0"/><column name="nombres" value="Natalia"/><column name="apellidos" value="Venegas"/><column name="cargo" value="Asistente de Tienda"/><column name="activo" value="false"/></insert>
+    </changeSet>
+</databaseChangeLog>

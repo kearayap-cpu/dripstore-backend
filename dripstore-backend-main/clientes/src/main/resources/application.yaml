@@ -1,0 +1,24 @@
+server:
+  port: 9081
+
+spring:
+  application:
+    name: clientes
+  
+  # Configuración de base de datos local limpia sin contraseña
+  datasource:
+    url: jdbc:mysql://localhost:3306/dripstore_clientes?createDatabaseIfNotExist=true&serverTimezone=UTC
+    username: root
+    password: 
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # Liquibase se encarga de la estructura y las semillas automáticamente
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.xml
+    enabled: true
+
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
